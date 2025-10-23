@@ -1,0 +1,6 @@
+{
+  "id" : "DeviceLocation",
+  "type" : "RestService",
+  "title" : "DeviceLocation",
+  "mockEnabled" : false
+}

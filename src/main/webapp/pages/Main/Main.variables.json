@@ -1,0 +1,96 @@
+{
+  "stvlistData" : {
+    "_id" : "wm-mvlistData-wm.Variable-1746684468443",
+    "name" : "stvlistData",
+    "owner" : "Page",
+    "category" : "wm.Variable",
+    "dataBinding" : [ ],
+    "dataSet" : [ {
+      "assetName" : "",
+      "assetId" : "",
+      "assetIdShow" : false,
+      "assetLocation" : "",
+      "assetLocationshow" : false,
+      "leftIcon" : "",
+      "lefticonshow" : false,
+      "rightWifiOnIcon" : "",
+      "rightWifiOffIcon" : "",
+      "showStatusButton" : false
+    } ],
+    "type" : "entry",
+    "isList" : true,
+    "twoWayBinding" : false,
+    "saveInPhonegap" : false
+  },
+  "supportedLocale" : {
+    "_id" : "wm-wm.Variable1402640443182",
+    "name" : "supportedLocale",
+    "owner" : "Page",
+    "category" : "wm.Variable",
+    "dataSet" : {
+      "en" : "English"
+    },
+    "type" : "string",
+    "isList" : false,
+    "saveInPhonegap" : false
+  },
+  "toastError" : {
+    "_id" : "wm-toastError-wm.NotificationVariable-1746785203365",
+    "name" : "toastError",
+    "owner" : "Page",
+    "category" : "wm.NotificationVariable",
+    "dataBinding" : [ {
+      "target" : "content",
+      "value" : "inline",
+      "type" : "string"
+    }, {
+      "target" : "text",
+      "value" : "Something went wrong. Please try again later.",
+      "type" : "string"
+    }, {
+      "target" : "duration",
+      "value" : "1000",
+      "type" : "number"
+    }, {
+      "target" : "class",
+      "value" : "Error",
+      "type" : "string"
+    }, {
+      "target" : "toasterPosition",
+      "value" : "top center",
+      "type" : "string"
+    } ],
+    "operation" : "toast"
+  },
+  "wsDeviceLocationstatus" : {
+    "_id" : "wm-svDeviceLocationstatus-wm.ServiceVariable-1746608848828",
+    "name" : "wsDeviceLocationstatus",
+    "owner" : "Page",
+    "category" : "wm.ServiceVariable",
+    "dataBinding" : [ {
+      "isList" : false,
+      "target" : "RequestBody",
+      "value" : "bind:[\n  {\n    \"device\": {\n      \"phoneNumber\": \"9123456789\",\n      \"networkAccessIdentifier\": \"\",\n      \"ipv4Address\": {\n        \"publicAddress\": \"\",\n        \"privateAddress\": \"\",\n        \"publicPort\": \"\"\n      },\n      \"ipv6Address\": \"\"\n    },\n    \"maxAge\": \"1234\"\n  }\n]",
+      "type" : "DeviceLocationStatus.RootRequest"
+    } ],
+    "type" : "DeviceLocationStatus.RootResponse",
+    "service" : "DeviceLocationStatus",
+    "operation" : "invoke",
+    "operationId" : "DeviceLocationStatus_invoke",
+    "operationType" : "post",
+    "serviceType" : "RestService",
+    "dataSet" : [ ],
+    "isList" : false,
+    "maxResults" : 20,
+    "onBeforeUpdate" : "wsDeviceLocationstatusonBeforeUpdate(variable, inputData, options)",
+    "onSuccess" : "wsDeviceLocationstatusonSuccess(variable, data, options)",
+    "onError" : "wsDeviceLocationstatusonError(variable, data, options)",
+    "startUpdate" : false,
+    "autoUpdate" : false,
+    "inFlightBehavior" : "executeLast",
+    "transformationRequired" : false,
+    "saveInPhonegap" : false,
+    "controller" : "DeviceLocationStatus",
+    "spinnerMessage" : "Loading"
+  }
+}

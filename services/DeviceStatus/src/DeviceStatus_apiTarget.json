@@ -1,0 +1,137 @@
+{
+  "basePath" : "${rest.DeviceStatus.basepath}",
+  "paths" : {
+    "/connectivity" : {
+      "post" : {
+        "x-WM-METHOD_NAME" : "invoke",
+        "x-WM-ACCESS_SPECIFIER" : "APP_ONLY",
+        "produces" : [ "application/json" ],
+        "operationId" : "DeviceStatus_invoke",
+        "responses" : {
+          "200" : {
+            "schema" : {
+              "$ref" : "#/definitions/RootResponse"
+            },
+            "description" : "Success"
+          }
+        },
+        "parameters" : [ {
+          "x-WM-VARIABLE_KEY" : "",
+          "x-WM-EDITABLE" : false,
+          "in" : "header",
+          "name" : "X-RapidAPI-Key",
+          "format" : "string",
+          "description" : "X-RapidAPI-Key",
+          "type" : "string",
+          "items" : {
+            "type" : "string"
+          },
+          "x-WM-FULLY_QUALIFIED_TYPE" : "java.lang.String",
+          "required" : false,
+          "x-WM-VARIABLE_TYPE" : "PROMPT"
+        }, {
+          "x-WM-VARIABLE_KEY" : "",
+          "x-WM-EDITABLE" : false,
+          "in" : "header",
+          "name" : "X-RapidAPI-Host",
+          "format" : "string",
+          "description" : "X-RapidAPI-Host",
+          "type" : "string",
+          "items" : {
+            "type" : "string"
+          },
+          "x-WM-FULLY_QUALIFIED_TYPE" : "java.lang.String",
+          "required" : false,
+          "x-WM-VARIABLE_TYPE" : "PROMPT"
+        }, {
+          "schema" : {
+            "$ref" : "#/definitions/RootRequest"
+          },
+          "in" : "body",
+          "name" : "RequestBody",
+          "description" : "RequestBody",
+          "x-WM-FULLY_QUALIFIED_TYPE" : "java.lang.Object",
+          "required" : false
+        } ],
+        "tags" : [ "DeviceStatus" ],
+        "consumes" : [ "application/json" ]
+      },
+      "x-WM-BASE_PATH" : "/connectivity",
+      "x-WM-TAG" : "DeviceStatus",
+      "x-WM-RELATIVE_PATH" : "",
+      "x-WM-COMPLETE_PATH" : "${rest.DeviceStatus.scheme}://${rest.DeviceStatus.host}${rest.DeviceStatus.basepath}/connectivity"
+    }
+  },
+  "host" : "${rest.DeviceStatus.host}",
+  "schemes" : [ "${rest.DeviceStatus.scheme}" ],
+  "definitions" : {
+    "Request.device" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceStatus.Request.device",
+      "x-WM-TAGS" : [ "DeviceStatus" ],
+      "required" : [ "ipv4Address", "ipv6Address", "networkAccessIdentifier", "phoneNumber" ],
+      "properties" : {
+        "phoneNumber" : {
+          "type" : "string"
+        },
+        "ipv6Address" : {
+          "type" : "string"
+        },
+        "ipv4Address" : {
+          "$ref" : "#/definitions/Request.ipv4Address"
+        },
+        "networkAccessIdentifier" : {
+          "type" : "string"
+        }
+      }
+    },
+    "RootRequest" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceStatus.RootRequest",
+      "x-WM-TAGS" : [ "DeviceStatus" ],
+      "required" : [ "device" ],
+      "properties" : {
+        "device" : {
+          "$ref" : "#/definitions/Request.device"
+        }
+      }
+    },
+    "Request.ipv4Address" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceStatus.Request.ipv4Address",
+      "x-WM-TAGS" : [ "DeviceStatus" ],
+      "required" : [ "privateAddress", "publicAddress", "publicPort" ],
+      "properties" : {
+        "privateAddress" : {
+          "type" : "string"
+        },
+        "publicPort" : {
+          "type" : "string"
+        },
+        "publicAddress" : {
+          "type" : "string"
+        }
+      }
+    },
+    "RootResponse" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceStatus.RootResponse",
+      "x-WM-TAGS" : [ "DeviceStatus" ],
+      "required" : [ "connectivityStatus" ],
+      "properties" : {
+        "connectivityStatus" : {
+          "type" : "string"
+        }
+      }
+    }
+  },
+  "swagger" : "2.0",
+  "info" : {
+    "x-WM-USE_PROXY_FOR_WEB" : true,
+    "x-WM-USE_PROXY_FOR_MOBILE" : true,
+    "x-WM-API_ID" : "8c97afdf-4cec-459c-90af-1834bac4434d",
+    "x-WM-SERVICE_ID" : "wavemakeronline",
+    "version" : "2.0",
+    "x-WM-SERVICE_TYPE" : "RestService",
+    "x-WM-USE_WITH_CREDENTIALS" : false
+  },
+  "tags" : [ {
+    "name" : "DeviceStatus"
+  } ]
+}

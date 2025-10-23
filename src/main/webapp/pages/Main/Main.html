@@ -1,0 +1,70 @@
+<wm-prefab-container name="prefab_container1">
+    <wm-layoutgrid name="layoutgrid2">
+        <wm-list listclass="list-group" template="true" template-name="Business Card" itemsperrow="xs-1 sm-2 md-3 lg-4"
+            class="media-list list-devicestatus listicon-disable" statehandler="none" name="mvlistDataList"
+            dataset="bind:Variables.stvlistData.dataSet" navigation="None" deferload="true" nodatamessage="Loading..."
+            show="true">
+            <wm-listtemplate layout="media" name="listtemplate2">
+                <wm-layoutgrid name="layoutgrid1">
+                    <wm-gridrow name="gridrow1">
+                        <wm-gridcolumn columnwidth="12" name="gridcolumn1" class="col-xs-12 j-center">
+                            <wm-container name="containermain" class="f-row">
+                                <wm-icon name="icon_lefticon"
+                                    iconclass="bind:Variables.stvlistData.dataSet[$i].leftIcon"
+                                    show="bind:Variables.stvlistData.dataSet[$i].lefticonshow"
+                                    class="icon-devicestatus"></wm-icon>
+                                <wm-container name="Containerdetails" class="w-block">
+                                    <wm-container name="container_asset_info" layout="column" class="f-row j-space"
+                                        padding="0">
+                                        <wm-container name="container5">
+                                            <wm-label name="label_assetName"
+                                                caption="bind:Variables.stvlistData.dataSet[$i].assetName"
+                                                class="f-s font-bold text-grey"></wm-label>
+                                            <wm-label name="label_assetId"
+                                                caption="bind:Variables.stvlistData.dataSet[$i].assetId"
+                                                class="text-uppercase text-muted f-x mr-s"
+                                                show="bind:Variables.stvlistData.dataSet[$i].assetIdShow"
+                                                margin="4px unset unset unset"></wm-label>
+                                        </wm-container>
+                                        <wm-container name="containerHeader" layout="row" horizontalalign="center"
+                                            class="f-center" show="bind:Variables.stvlistData.dataSet[$i].lefticonshow">
+                                            <wm-container name="container_button_with_icon" layout="row"
+                                                show="bind:Variables.stvlistData.dataSet[$i].showStatusButton"
+                                                verticalalign="center" padding="0px" margin="0px" class="f-center">
+                                                <wm-button class="btn-success btn-sm"
+                                                    caption="bind:
+Variables.wsDeviceLocationstatus.dataSet.data[$i].connectivityStatus=='CONNECTED_DATA'? appLocale.Label_Online : appLocale.Label_Offline" type="button"
+                                                    margin="unset" name="button_online_offline"
+                                                    iconclass="bind:Variables.stvlistData.dataSet[$i].leftIcon?Variables.wsDeviceLocationstatus.dataSet.data[$i].connectivityStatus==&quot;CONNECTED_DATA&quot; ? Variables.stvlistData.dataSet[$i].leftIcon :Variables.stvlistData.dataSet[$i].leftIcon:''">
+                                                </wm-button>
+                                            </wm-container>
+                                            <wm-container name="container_icon_label" layout="row"
+                                                show="bind:!Variables.stvlistData.dataSet[$i].showStatusButton"
+                                                verticalalign="center"
+                                                class="f-center bg-success-contrast radius-medium  container-status">
+                                                <wm-icon name="icon_wifionoff"
+                                                    iconclass="bind:Variables.wsDeviceLocationstatus.dataSet.data[$i].connectivityStatus==&quot;CONNECTED_DATA&quot; ? Variables.stvlistData.dataSet[$i].rightWifiOnIcon :Variables.stvlistData.dataSet[$i].rightWifiOffIcon"
+                                                    class="wifi-icon" show="true" iconposition="right"
+                                                    conditionalclass="bind:Variables.wsDeviceLocationstatus.dataSet.data[$i].connectivityStatus==='CONNECTED_DATA' ? &quot;wifi-on-icon&quot; : &quot;wifi-off-icon&quot;">
+                                                </wm-icon>
+                                                <wm-label name="label_online_offline"
+                                                    caption="bind:Variables.wsDeviceLocationstatus.dataSet.data[$i].connectivityStatus=='CONNECTED_DATA' ? appLocale.Label_Online : appLocale.Label_Offline"
+                                                    margin="4px unset unset unset" show="false" class="f-8 self">
+                                                </wm-label>
+                                            </wm-container>
+                                        </wm-container>
+                                    </wm-container>
+                                    <wm-label name="label_assetLocation"
+                                        caption="bind:Variables.stvlistData.dataSet[$i].assetLocation"
+                                        class="text-muted f-x mr-s"
+                                        show="bind:Variables.stvlistData.dataSet[$i].assetLocationshow"
+                                        margin="4px unset unset unset"></wm-label>
+                                </wm-container>
+                            </wm-container>
+                        </wm-gridcolumn>
+                    </wm-gridrow>
+                </wm-layoutgrid>
+            </wm-listtemplate>
+        </wm-list>
+    </wm-layoutgrid>
+</wm-prefab-container>

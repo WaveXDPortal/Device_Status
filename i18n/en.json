@@ -1,0 +1,17 @@
+{
+  "messages" : {
+    "Label_Offline" : "Offline",
+    "Label_Online" : "Online"
+  },
+  "formats" : {
+    "date" : "MMM d, y",
+    "time" : "h:mm:ss a",
+    "currency" : "USD"
+  },
+  "files" : {
+    "angular" : "en",
+    "fullCalendar" : null,
+    "moment" : null
+  },
+  "prefabMessages" : { }
+}

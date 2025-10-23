@@ -1,0 +1,30 @@
+{
+  "endpointAddress" : "https://nac-mountebankapi.wavemakeronline.com/connectivity",
+  "method" : "POST",
+  "headers" : {
+    "X-RapidAPI-Key" : [ "bd84b964f1msh0c3b3fb3e781d61p1c78c2jsnb366b5862354" ],
+    "X-RapidAPI-Host" : [ "device-status.nokia.rapidapi.com" ]
+  },
+  "redirectEnabled" : true,
+  "requestBody" : "{\n\t\"device\": {\n\t\t\"phoneNumber\":\"\",\n\t\t\"networkAccessIdentifier\":\"ABC-KRVRPC-112-000-100\",\n\t\t\"ipv4Address\": {\n\t\t\t\"publicAddress\":\"\",\n\t\t\t\"privateAddress\":\"\",\n\t\t\t\"publicPort\":\"\"\n\t\t},\n\t\t\"ipv6Address\":\"\"\n\t}\n\n\n}",
+  "queryParams" : { },
+  "authDetails" : null,
+  "contentType" : "application/json",
+  "multiParamInfoList" : [ ],
+  "urlBasePath" : "",
+  "sampleHttpResponseDetails" : {
+    "statusCode" : 200,
+    "headers" : {
+      "Server" : [ "nginx/1.27.3" ],
+      "Date" : [ "Wed, 07 May 2025 07:03:49 GMT" ],
+      "Content-Type" : [ "application/json" ],
+      "Transfer-Encoding" : [ "chunked" ],
+      "Connection" : [ "keep-alive" ],
+      "Strict-Transport-Security" : [ "max-age=31536000; includeSubDomains; preload" ],
+      "Access-Control-Allow-Methods" : [ "*" ],
+      "Access-Control-Allow-Headers" : [ "*" ]
+    },
+    "responseBody" : "{\"connectivityStatus\":\"NOT_CONNECTED_DATA\"}",
+    "convertedResponse" : null
+  }
+}

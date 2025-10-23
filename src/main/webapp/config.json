@@ -1,0 +1,75 @@
+{
+  "displayName" : "Device Status",
+  "group" : "",
+  "iconUrl" : "/resources/images/imagelists/prefab-icon.png",
+  "resources" : {
+    "styles" : [ "/pages/Main/Main.css" ],
+    "scripts" : [ ]
+  },
+  "properties" : {
+    "assetappdetails" : {
+      "type" : "object",
+      "displayName" : "assetAppdetails",
+      "description" : "assetAppDetails acts as an inbound property from the app to the Prefab, where a few props need to be displayed on the Prefab.",
+      "bindable" : "in-bound",
+      "widget" : "string",
+      "show" : true,
+      "showAt" : "",
+      "disabled" : false
+    },
+    "configurationdetails" : {
+      "type" : "object",
+      "displayName" : "configurationDetails",
+      "description" : "configurationDetails is used to send a few props, such as the labels to display and the icons to include etc.",
+      "bindable" : "in-bound",
+      "widget" : "string",
+      "show" : true,
+      "showAt" : "",
+      "disabled" : false
+    },
+    "nacspecificdetails" : {
+      "type" : "object",
+      "displayName" : "nacSpecificDetails",
+      "description" : "nacSpecificDetails is used to send the request payload to the Prefab, which will then use it to call the API.",
+      "bindable" : "in-bound",
+      "widget" : "string",
+      "show" : true,
+      "showAt" : "",
+      "disabled" : false
+    }
+  },
+  "methods" : {
+    "deviceStatusPayload" : {
+      "description" : "deviceStatusPayload",
+      "parameters" : [ {
+        "name" : "payload",
+        "type" : "any",
+        "description" : ""
+      } ],
+      "returnType" : "void",
+      "example" : ""
+    },
+    "setI18N" : {
+      "description" : "This method is used to override the required i18n labels.",
+      "parameters" : [ {
+        "name" : "labelNameValuePair",
+        "type" : "any",
+        "description" : "label name value pair to replace"
+      } ],
+      "returnType" : "void",
+      "example" : ""
+    }
+  },
+  "events" : {
+    "onApisuccess" : {
+      "description" : "On api success",
+      "eventData" : "",
+      "displayName" : "Apisuccess"
+    },
+    "onApierror" : {
+      "description" : "on api  error",
+      "eventData" : "",
+      "displayName" : "Apierror"
+    }
+  }
+}

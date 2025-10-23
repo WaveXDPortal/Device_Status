@@ -1,0 +1,30 @@
+{
+  "endpointAddress" : "https://nac-mountebankapi.wavemakeronline.com/retrieve",
+  "method" : "POST",
+  "headers" : {
+    "X-RapidAPI-Key" : [ "bd84b964f1msh0c3b3fb3e781d61p1c78c2jsnb366b5862354" ],
+    "X-RapidAPI-Host" : [ "location-retrieval.nokia.rapidapi.com" ]
+  },
+  "redirectEnabled" : true,
+  "requestBody" : "{\t\n\t\"device\":{\n\t\t\"phoneNumber\":\"\",\n\t\t\"networkAccessIdentifier\":\"ABC-KRVRPC-112-000-106\",\n\t\t\"ipv4Address\":\t{\n\t\t\t\"publicAddress\":\"\",\n\t\t\t\"privateAddress\":\"\",\n\t\t\t\"publicPort\":\"\"\n\t\t},\n\t\t\"ipv6Address\":\"\"\n\t},\n    \t\"maxAge\":\"1234\"\n\n}",
+  "queryParams" : { },
+  "authDetails" : null,
+  "contentType" : "application/json",
+  "multiParamInfoList" : [ ],
+  "urlBasePath" : "/retrieve",
+  "sampleHttpResponseDetails" : {
+    "statusCode" : 200,
+    "headers" : {
+      "Server" : [ "nginx/1.27.3" ],
+      "Date" : [ "Wed, 07 May 2025 13:39:29 GMT" ],
+      "Content-Type" : [ "application/json" ],
+      "Transfer-Encoding" : [ "chunked" ],
+      "Connection" : [ "keep-alive" ],
+      "Strict-Transport-Security" : [ "max-age=31536000; includeSubDomains; preload" ],
+      "Access-Control-Allow-Methods" : [ "*" ],
+      "Access-Control-Allow-Headers" : [ "*" ]
+    },
+    "responseBody" : "{\"lastLocationTime\":\"\",\"area\":{\"areaType\":{\"0\":\"C\",\"1\":\"I\",\"2\":\"R\",\"3\":\"C\",\"4\":\"L\",\"5\":\"E\"},\"center\":{\"latitude\":34.7494905,\"longitude\":-117.3577494},\"radius\":{}}}",
+    "convertedResponse" : null
+  }
+}

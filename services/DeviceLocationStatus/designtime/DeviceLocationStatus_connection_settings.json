@@ -1,0 +1,32 @@
+{
+  "endpointAddress" : "https://cloud.wavemakeronline.com/nac/NACServices/services/device/status-location",
+  "method" : "POST",
+  "headers" : { },
+  "redirectEnabled" : true,
+  "requestBody" : "[{\n    \"device\": {\n      \"phoneNumber\": \"9123456789\",\n      \"networkAccessIdentifier\": \"\",\n      \"ipv4Address\": {\n        \"publicAddress\": \"\",\n        \"privateAddress\": \"\",\n        \"publicPort\": \"\"\n      },\n      \"ipv6Address\": \"\"\n    },\n    \"maxAge\": \"1234\"\n  }]",
+  "queryParams" : { },
+  "authDetails" : null,
+  "contentType" : "application/json",
+  "multiParamInfoList" : [ ],
+  "urlBasePath" : "/nac",
+  "sampleHttpResponseDetails" : {
+    "statusCode" : 200,
+    "headers" : {
+      "Content-Type" : [ "application/json;charset=UTF-8" ],
+      "Transfer-Encoding" : [ "chunked" ],
+      "Connection" : [ "keep-alive" ],
+      "X-WM-Request-Track-Id" : [ "app.KCaidgbu" ],
+      "Cache-Control" : [ "no-cache, no-store, must-revalidate" ],
+      "Pragma" : [ "no-cache" ],
+      "Expires" : [ "Thu, 01 Jan 1970 00:00:00 GMT" ],
+      "X-XSS-Protection" : [ "1" ],
+      "Content-Security-Policy" : [ "frame-ancestors 'self'" ],
+      "X-Content-Type-Options" : [ "nosniff" ],
+      "Vary" : [ "Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers" ],
+      "Server-Timing" : [ "server;dur=130" ],
+      "Date" : [ "Wed, 07 May 2025 09:05:52 GMT" ]
+    },
+    "responseBody" : "{\"status\":\"success\",\"message\":\"Device status and location fetched successfully\",\"data\":[{\"device\":{\"phoneNumber\":\"9123456789\",\"networkAccessIdentifier\":\"\",\"ipv4Address\":{\"publicAddress\":\"\",\"privateAddress\":\"\",\"publicPort\":\"\"},\"ipv6Address\":\"\"},\"maxAge\":\"1234\",\"location\":{\"lastLocationTime\":\"\",\"area\":{\"areaType\":{\"0\":\"C\",\"1\":\"I\",\"2\":\"R\",\"3\":\"C\",\"4\":\"L\",\"5\":\"E\"},\"center\":{\"latitude\":31.698118,\"longitude\":-98.238027},\"radius\":{}}},\"connectivityStatus\":\"CONNECTED_DATA\"}]}",
+    "convertedResponse" : null
+  }
+}

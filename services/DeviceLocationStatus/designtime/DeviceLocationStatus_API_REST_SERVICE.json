@@ -1,0 +1,263 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "version" : "2.0",
+    "x-WM-USE_PROXY_FOR_WEB" : true,
+    "x-WM-USE_PROXY_FOR_MOBILE" : true,
+    "x-WM-API_ID" : "c134af32-64fc-40b9-90c5-b897275a7b9e",
+    "x-WM-SERVICE_ID" : "wavemakeronline",
+    "x-WM-SERVICE_TYPE" : "RestService",
+    "x-WM-USE_WITH_CREDENTIALS" : false
+  },
+  "host" : "cloud.wavemakeronline.com",
+  "basePath" : "",
+  "tags" : [ {
+    "name" : "DeviceLocationStatus"
+  } ],
+  "schemes" : [ "https" ],
+  "paths" : {
+    "/DeviceLocationStatus/NACServices/services/device/status-location" : {
+      "post" : {
+        "tags" : [ "DeviceLocationStatus" ],
+        "operationId" : "DeviceLocationStatus_invoke",
+        "consumes" : [ "application/json" ],
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "RequestBody",
+          "description" : "RequestBody",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/RootRequest"
+          },
+          "x-WM-FULLY_QUALIFIED_TYPE" : "java.lang.Object"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Success",
+            "schema" : {
+              "$ref" : "#/definitions/RootResponse"
+            }
+          }
+        },
+        "x-WM-METHOD_NAME" : "invoke",
+        "x-WM-ACCESS_SPECIFIER" : "APP_ONLY"
+      },
+      "x-WM-BASE_PATH" : "/DeviceLocationStatus/NACServices",
+      "x-WM-TAG" : "DeviceLocationStatus",
+      "x-WM-RELATIVE_PATH" : "/services/device/status-location",
+      "x-WM-COMPLETE_PATH" : "${rest.DeviceLocationStatus.scheme}://${rest.DeviceLocationStatus.host}${rest.DeviceLocationStatus.basepath}/NACServices/services/device/status-location"
+    }
+  },
+  "definitions" : {
+    "Request.device" : {
+      "required" : [ "ipv4Address", "ipv6Address", "networkAccessIdentifier", "phoneNumber" ],
+      "properties" : {
+        "phoneNumber" : {
+          "type" : "string"
+        },
+        "ipv6Address" : {
+          "type" : "string"
+        },
+        "ipv4Address" : {
+          "$ref" : "#/definitions/Request.ipv4Address"
+        },
+        "networkAccessIdentifier" : {
+          "type" : "string"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Request.device",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Response.dataEntryItem" : {
+      "required" : [ "connectivityStatus", "device", "location", "maxAge" ],
+      "properties" : {
+        "maxAge" : {
+          "type" : "string"
+        },
+        "location" : {
+          "$ref" : "#/definitions/Response.location"
+        },
+        "device" : {
+          "$ref" : "#/definitions/Response.device"
+        },
+        "connectivityStatus" : {
+          "type" : "string"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Response.dataEntryItem",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Response.location" : {
+      "required" : [ "area", "lastLocationTime" ],
+      "properties" : {
+        "area" : {
+          "$ref" : "#/definitions/Response.area"
+        },
+        "lastLocationTime" : {
+          "type" : "string"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Response.location",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Response.radius" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Response.radius",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Response.area" : {
+      "required" : [ "areaType", "center", "radius" ],
+      "properties" : {
+        "areaType" : {
+          "$ref" : "#/definitions/Response.areaType"
+        },
+        "center" : {
+          "$ref" : "#/definitions/Response.center"
+        },
+        "radius" : {
+          "$ref" : "#/definitions/Response.radius"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Response.area",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Response.device" : {
+      "required" : [ "ipv4Address", "ipv6Address", "networkAccessIdentifier", "phoneNumber" ],
+      "properties" : {
+        "phoneNumber" : {
+          "type" : "string"
+        },
+        "ipv6Address" : {
+          "type" : "string"
+        },
+        "ipv4Address" : {
+          "$ref" : "#/definitions/Response.ipv4Address"
+        },
+        "networkAccessIdentifier" : {
+          "type" : "string"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Response.device",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Response.areaType" : {
+      "required" : [ "0", "1", "2", "3", "4", "5" ],
+      "properties" : {
+        "0" : {
+          "type" : "string"
+        },
+        "1" : {
+          "type" : "string"
+        },
+        "2" : {
+          "type" : "string"
+        },
+        "3" : {
+          "type" : "string"
+        },
+        "4" : {
+          "type" : "string"
+        },
+        "5" : {
+          "type" : "string"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Response.areaType",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Request.RootRequestROOTEntryItem" : {
+      "required" : [ "device", "maxAge" ],
+      "properties" : {
+        "maxAge" : {
+          "type" : "string"
+        },
+        "device" : {
+          "$ref" : "#/definitions/Request.device"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Request.RootRequestROOTEntryItem",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Response.ipv4Address" : {
+      "required" : [ "privateAddress", "publicAddress", "publicPort" ],
+      "properties" : {
+        "privateAddress" : {
+          "type" : "string"
+        },
+        "publicPort" : {
+          "type" : "string"
+        },
+        "publicAddress" : {
+          "type" : "string"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Response.ipv4Address",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Response.center" : {
+      "required" : [ "latitude", "longitude" ],
+      "properties" : {
+        "latitude" : {
+          "type" : "number",
+          "format" : "double"
+        },
+        "longitude" : {
+          "type" : "number",
+          "format" : "double"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Response.center",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "RootRequest" : {
+      "required" : [ "RootRequestROOT" ],
+      "properties" : {
+        "RootRequestROOT" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/Request.RootRequestROOTEntryItem"
+          },
+          "x-WM-IS_LIST" : true
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.RootRequest",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "Request.ipv4Address" : {
+      "required" : [ "privateAddress", "publicAddress", "publicPort" ],
+      "properties" : {
+        "privateAddress" : {
+          "type" : "string"
+        },
+        "publicPort" : {
+          "type" : "string"
+        },
+        "publicAddress" : {
+          "type" : "string"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.Request.ipv4Address",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    },
+    "RootResponse" : {
+      "required" : [ "data", "message", "status" ],
+      "properties" : {
+        "data" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/Response.dataEntryItem"
+          },
+          "x-WM-IS_LIST" : true
+        },
+        "message" : {
+          "type" : "string"
+        },
+        "status" : {
+          "type" : "string"
+        }
+      },
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocationStatus.RootResponse",
+      "x-WM-TAGS" : [ "DeviceLocationStatus" ]
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "basePath" : "${rest.DeviceLocation.basepath}",
+  "paths" : {
+    "" : {
+      "post" : {
+        "x-WM-METHOD_NAME" : "invoke",
+        "x-WM-ACCESS_SPECIFIER" : "APP_ONLY",
+        "produces" : [ "application/json" ],
+        "operationId" : "DeviceLocation_invoke",
+        "responses" : {
+          "200" : {
+            "schema" : {
+              "$ref" : "#/definitions/RootResponse"
+            },
+            "description" : "Success"
+          }
+        },
+        "parameters" : [ {
+          "x-WM-VARIABLE_KEY" : "",
+          "x-WM-EDITABLE" : false,
+          "in" : "header",
+          "name" : "X-RapidAPI-Key",
+          "format" : "string",
+          "description" : "X-RapidAPI-Key",
+          "type" : "string",
+          "items" : {
+            "type" : "string"
+          },
+          "x-WM-FULLY_QUALIFIED_TYPE" : "java.lang.String",
+          "required" : false,
+          "x-WM-VARIABLE_TYPE" : "PROMPT"
+        }, {
+          "x-WM-VARIABLE_KEY" : "",
+          "x-WM-EDITABLE" : false,
+          "in" : "header",
+          "name" : "X-RapidAPI-Host",
+          "format" : "string",
+          "description" : "X-RapidAPI-Host",
+          "type" : "string",
+          "items" : {
+            "type" : "string"
+          },
+          "x-WM-FULLY_QUALIFIED_TYPE" : "java.lang.String",
+          "required" : false,
+          "x-WM-VARIABLE_TYPE" : "PROMPT"
+        }, {
+          "schema" : {
+            "$ref" : "#/definitions/RootRequest"
+          },
+          "in" : "body",
+          "name" : "RequestBody",
+          "description" : "RequestBody",
+          "x-WM-FULLY_QUALIFIED_TYPE" : "java.lang.Object",
+          "required" : false
+        } ],
+        "tags" : [ "DeviceLocation" ],
+        "consumes" : [ "application/json" ]
+      },
+      "x-WM-BASE_PATH" : "",
+      "x-WM-TAG" : "DeviceLocation",
+      "x-WM-RELATIVE_PATH" : "",
+      "x-WM-COMPLETE_PATH" : "${rest.DeviceLocation.scheme}://${rest.DeviceLocation.host}${rest.DeviceLocation.basepath}"
+    }
+  },
+  "host" : "${rest.DeviceLocation.host}",
+  "schemes" : [ "${rest.DeviceLocation.scheme}" ],
+  "definitions" : {
+    "Request.device" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocation.Request.device",
+      "x-WM-TAGS" : [ "DeviceLocation" ],
+      "required" : [ "ipv4Address", "ipv6Address", "networkAccessIdentifier", "phoneNumber" ],
+      "properties" : {
+        "phoneNumber" : {
+          "type" : "string"
+        },
+        "ipv6Address" : {
+          "type" : "string"
+        },
+        "ipv4Address" : {
+          "$ref" : "#/definitions/Request.ipv4Address"
+        },
+        "networkAccessIdentifier" : {
+          "type" : "string"
+        }
+      }
+    },
+    "Response.areaType" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocation.Response.areaType",
+      "x-WM-TAGS" : [ "DeviceLocation" ],
+      "required" : [ "0", "1", "2", "3", "4", "5" ],
+      "properties" : {
+        "0" : {
+          "type" : "string"
+        },
+        "1" : {
+          "type" : "string"
+        },
+        "2" : {
+          "type" : "string"
+        },
+        "3" : {
+          "type" : "string"
+        },
+        "4" : {
+          "type" : "string"
+        },
+        "5" : {
+          "type" : "string"
+        }
+      }
+    },
+    "Response.center" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocation.Response.center",
+      "x-WM-TAGS" : [ "DeviceLocation" ],
+      "required" : [ "latitude", "longitude" ],
+      "properties" : {
+        "latitude" : {
+          "format" : "double",
+          "type" : "number"
+        },
+        "longitude" : {
+          "format" : "double",
+          "type" : "number"
+        }
+      }
+    },
+    "RootRequest" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocation.RootRequest",
+      "x-WM-TAGS" : [ "DeviceLocation" ],
+      "required" : [ "device", "maxAge" ],
+      "properties" : {
+        "maxAge" : {
+          "type" : "string"
+        },
+        "device" : {
+          "$ref" : "#/definitions/Request.device"
+        }
+      }
+    },
+    "Response.radius" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocation.Response.radius",
+      "x-WM-TAGS" : [ "DeviceLocation" ]
+    },
+    "Request.ipv4Address" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocation.Request.ipv4Address",
+      "x-WM-TAGS" : [ "DeviceLocation" ],
+      "required" : [ "privateAddress", "publicAddress", "publicPort" ],
+      "properties" : {
+        "privateAddress" : {
+          "type" : "string"
+        },
+        "publicPort" : {
+          "type" : "string"
+        },
+        "publicAddress" : {
+          "type" : "string"
+        }
+      }
+    },
+    "RootResponse" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocation.RootResponse",
+      "x-WM-TAGS" : [ "DeviceLocation" ],
+      "required" : [ "area", "lastLocationTime" ],
+      "properties" : {
+        "area" : {
+          "$ref" : "#/definitions/Response.area"
+        },
+        "lastLocationTime" : {
+          "type" : "string"
+        }
+      }
+    },
+    "Response.area" : {
+      "x-WM-FULLY_QUALIFIED_NAME" : "DeviceLocation.Response.area",
+      "x-WM-TAGS" : [ "DeviceLocation" ],
+      "required" : [ "areaType", "center", "radius" ],
+      "properties" : {
+        "areaType" : {
+          "$ref" : "#/definitions/Response.areaType"
+        },
+        "center" : {
+          "$ref" : "#/definitions/Response.center"
+        },
+        "radius" : {
+          "$ref" : "#/definitions/Response.radius"
+        }
+      }
+    }
+  },
+  "swagger" : "2.0",
+  "info" : {
+    "x-WM-USE_PROXY_FOR_WEB" : true,
+    "x-WM-USE_PROXY_FOR_MOBILE" : true,
+    "x-WM-API_ID" : "895e3347-d9ec-4b52-81cf-7fa11800187a",
+    "x-WM-SERVICE_ID" : "wavemakeronline",
+    "version" : "2.0",
+    "x-WM-SERVICE_TYPE" : "RestService",
+    "x-WM-USE_WITH_CREDENTIALS" : false
+  },
+  "tags" : [ {
+    "name" : "DeviceLocation"
+  } ]
+}

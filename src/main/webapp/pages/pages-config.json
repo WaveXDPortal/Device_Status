@@ -1,0 +1,9 @@
+[ {
+  "name" : "Main",
+  "type" : "PAGE",
+  "params" : [ ]
+}, {
+  "name" : "test",
+  "type" : "PARTIAL",
+  "params" : [ ]
+} ]

@@ -1,0 +1,40 @@
+<wm-partial>
+    <wm-layoutgrid name="layoutgrid2">
+        <wm-gridrow name="gridrow3">
+            <wm-gridcolumn columnwidth="12" name="gridcolumn5">
+                <wm-card name="card1">
+                    <wm-layoutgrid name="layoutgrid1">
+                        <wm-gridrow name="gridrow1">
+                            <wm-gridcolumn columnwidth="10" name="gridcolumn1" class="col-xs-10">
+                                <wm-label name="label1" caption="Amazon ware house"></wm-label>
+                            </wm-gridcolumn>
+                            <wm-gridcolumn columnwidth="2" name="gridcolumn2" horizontalalign="right" class="col-xs-2">
+                                <wm-container name="containerHeader" layout="row" horizontalalign="center" padding="8">
+                                    <wm-container name="containerIconwithName" layout="row"
+                                        show="bind:isonlinewithlabel" verticalalign="center">
+                                        <wm-icon name="iconOnline" iconclass="wm-sl-l sl-wifi" class="wifi-icon"
+                                            show="false"></wm-icon>
+                                        <wm-label name="labelOnline" caption="online" margin="4px 0px 0px 0px"
+                                            show="false"></wm-label>
+                                        <wm-button class="btn-success" caption="online" type="button" margin="unset"
+                                            name="button1" iconclass="wi wi-wifi"></wm-button>
+                                    </wm-container>
+                                    <wm-container name="containerIcon" layout="row" show="bind:!isonlinewithlabel"
+                                        verticalalign="center">
+                                        <wm-icon name="iconOffline" iconclass="wi wi-wifi" class="wifi-icon"></wm-icon>
+                                    </wm-container>
+                                </wm-container>
+                            </wm-gridcolumn>
+                        </wm-gridrow>
+                        <wm-gridrow name="gridrow2">
+                            <wm-gridcolumn columnwidth="6" name="gridcolumn3">
+                                <wm-label padding="unset" name="label3"></wm-label>
+                            </wm-gridcolumn>
+                            <wm-gridcolumn columnwidth="6" name="gridcolumn4"></wm-gridcolumn>
+                        </wm-gridrow>
+                    </wm-layoutgrid>
+                </wm-card>
+            </wm-gridcolumn>
+        </wm-gridrow>
+    </wm-layoutgrid>
+</wm-partial>
